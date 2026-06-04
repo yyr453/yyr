@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4facfe">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>智能记账</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>💰 智能记账</h1>
+            <div class="nav-buttons">
+                <button class="nav-btn active" data-page="home">首页</button>
+                <button class="nav-btn" data-page="stats">统计</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section id="home-page" class="page active">
+                <div class="summary-cards">
+                    <div class="card balance-card">
+                        <div class="card-icon">💵</div>
+                        <div class="card-content">
+                            <p class="card-label">结余</p>
+                            <p class="card-value" id="balance">¥0.00</p>
+                        </div>
+                    </div>
+                    <div class="card income-card">
+                        <div class="card-icon">📈</div>
+                        <div class="card-content">
+                            <p class="card-label">收入</p>
+                            <p class="card-value" id="total-income">¥0.00</p>
+                        </div>
+                    </div>
+                    <div class="card expense-card">
+                        <div class="card-icon">📉</div>
+                        <div class="card-content">
+                            <p class="card-label">支出</p>
+                            <p class="card-value" id="total-expense">¥0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="add-transaction">
+                    <h2>➕ 添加记录</h2>
+                    <form id="transaction-form">
+                        <div class="form-group">
+                            <label>类型</label>
+                            <div class="type-selector">
+                                <label class="type-option">
+                                    <input type="radio" name="type" value="expense" checked>
+                                    <span>支出</span>
+                                </label>
+                                <label class="type-option">
+                                    <input type="radio" name="type" value="income">
+                                    <span>收入</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amount">金额</label>
+                            <input type="number" id="amount" step="0.01" placeholder="请输入金额" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">分类</label>
+                            <select id="category" required></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="note">备注</label>
+                            <input type="text" id="note" placeholder="请输入备注（可选）">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">日期</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <button type="submit" class="submit-btn">保存记录</button>
+                    </form>
+                </div>
+
+                <div class="transaction-list">
+                    <div class="list-header">
+                        <h2>📋 交易记录</h2>
+                        <button class="clear-btn" id="clear-all">清空所有</button>
+                    </div>
+                    <div id="transactions-container" class="transactions-container">
+                        <p class="empty-message">暂无交易记录</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stats-page" class="page">
+                <div class="chart-container">
+                    <h2>📊 收支统计</h2>
+                    <div class="chart-wrapper">
+                        <canvas id="expense-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="category-stats">
+                    <h2>🏷️ 分类统计</h2>
+                    <div id="category-stats-container"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
